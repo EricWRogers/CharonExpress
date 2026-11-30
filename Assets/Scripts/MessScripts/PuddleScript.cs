@@ -1,4 +1,5 @@
 using UnityEngine;
+using DG.Tweening;
 
 public class PuddleScript : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class PuddleScript : MonoBehaviour
     private void Start()
     {
         health = 5;
+        transform.localScale = new Vector3(0f, 0f, 0f);
+        SpawnTween(transform);
     }
 
     private void OnTriggerStay(Collider collider)
@@ -32,12 +35,13 @@ public class PuddleScript : MonoBehaviour
 
     public bool Shrink()
     {
-        transform.localScale = transform.localScale - new Vector3(0.2f, 0.2f, 0.2f);
+        CleanStepTween(transform);
         health -= 1;
         if (health <= 0)
         {
             PuddleManagerScript.Instance.PuddleCleaned();
-            Destroy(gameObject);
+            Destroy(GetComponent<SphereCollider>());
+            PuddleCleanTween(transform);
             return true;
         }
         else
@@ -46,4 +50,38 @@ public class PuddleScript : MonoBehaviour
         }
     }
 
+    private Sequence SpawnTween(Transform _transform)
+    {
+        Sequence sq = DOTween.Sequence();
+        sq.SetEase(Ease.OutSine);
+        sq.Append(_transform.DOScale(1.1f, 0.5f));
+        sq.SetEase(Ease.InSine);
+        sq.Append(_transform.DOScale(1.0f, 0.2f));
+        
+        return sq;
+    }
+
+    private Sequence CleanStepTween(Transform _transform)
+    {
+        Vector3 startScale =_transform.localScale;
+        Sequence sq = DOTween.Sequence();
+        sq.Append(_transform.DOScale(startScale - new Vector3(0.2f, 0.2f, 0.2f), 0.2f));
+        
+        return sq;
+    }
+
+    private Sequence PuddleCleanTween(Transform _transform)
+    {
+        Sequence sq = DOTween.Sequence();
+        sq.Append(_transform.DOScale(0.4f, 0.3f));
+        sq.Append(_transform.DOScale(0f, 0.5f));
+        sq.AppendCallback(Kill);
+        
+        return sq;
+    }
+
+    private void Kill()
+    {
+        Destroy(gameObject);
+    }
 }
