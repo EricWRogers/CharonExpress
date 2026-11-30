@@ -36,6 +36,7 @@ public class PuddleScript : MonoBehaviour
         health -= 1;
         if (health <= 0)
         {
+            PuddleManagerScript.Instance.PuddleCleaned();
             Destroy(gameObject);
             return true;
         }
