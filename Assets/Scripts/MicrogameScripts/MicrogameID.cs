@@ -4,5 +4,6 @@ public enum MicrogameId
     Escort,
     TypingGame,
     FallingCatchGame,
-    BookRequestGame
+    BookRequestGame,
+    LuggageGame
 }

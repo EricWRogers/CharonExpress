@@ -17,6 +17,7 @@ public class MicroGameStart : MonoBehaviour, IInteractable, IInteractableAvailab
     public GameObject FallingCatchUI;
     public GameObject TypingUI;
     public GameObject BookRequestUI;
+    public GameObject luggageUI;
 
     [Header("Interaction")]
     public bool interacted = false;
@@ -30,6 +31,7 @@ public class MicroGameStart : MonoBehaviour, IInteractable, IInteractableAvailab
         FallingCatchUI = FindInactiveObject("FallingCatchUI");
         TypingUI = FindInactiveObject("TypingUI");
         BookRequestUI = FindInactiveObject("BookRequestUI");
+        luggageUI = FindInactiveObject("LuggageUI");
 
         TimerUI = FindInactiveObject("GameTimer");
     }
@@ -94,6 +96,34 @@ public class MicroGameStart : MonoBehaviour, IInteractable, IInteractableAvailab
                 BookRequestUI.SetActive(true);
                 BookRequestUI.GetComponent<BookRequestGame>().StartGame();
                 break;
+                        
+            case MicrogameId.LuggageGame:
+            {
+                if (luggageUI == null)
+                {
+                    Debug.LogError("LuggagePackingUI not found.");
+                    Interact.SetInteractionLock(false);
+                    interacted = false;
+                    return;
+                }
+
+                LuggageGame luggageGame = luggageUI.GetComponent<LuggageGame>();
+
+                if (luggageGame == null)
+                {
+                    Debug.LogError("LuggageGame component not found on LuggagePackingUI.");
+
+                    Interact.SetInteractionLock(false);
+                    interacted = false;
+                    return;
+                }
+
+                luggageUI.SetActive(true);
+                luggageGame.StartGame();
+
+                break;
+            }
+
 
             default:
                 Interact.SetInteractionLock(false);
