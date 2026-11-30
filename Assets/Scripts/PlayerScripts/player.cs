@@ -8,6 +8,7 @@ public class player : MonoBehaviour
 {
     public float speed;
     public float slowedCoefficient = 1.0f;
+    public bool inPuddle = false;
     public float groundDist;
     public float x = 0;
     public float y = 0;
@@ -74,6 +75,11 @@ public class player : MonoBehaviour
             Vector3 moveDir = new Vector3(x, 0, y);
             rb.linearVelocity = moveDir * (inputActions.Player.Sprint.IsPressed() ? speed * 1.5f : speed) * slowedCoefficient;
 
+            if (inputActions.Player.Clean.WasPressedThisFrame() && inPuddle)
+            {
+                Clean();
+            }
+
             if (x != 0 && x > 0)
             {
                 sr.flipX = true;
@@ -136,6 +142,29 @@ public class player : MonoBehaviour
     public void PlaySucceedSound()
     {
         GetComponent<AudioSource>().PlayOneShot(completeQuestSound);
+    }
+
+    public void Clean()
+    {
+        GameObject closestPuddle = null;
+        GameObject[] puddles = GameObject.FindGameObjectsWithTag("Puddle");
+        float minDistance = 100f;
+        foreach (GameObject puddle in puddles)
+        {
+            float puddleDistance = Vector3.Distance(puddle.transform.position, transform.position);
+
+            if (puddleDistance < minDistance) 
+            {
+                minDistance = puddleDistance;
+                closestPuddle = puddle;
+            }
+        }
+        
+        if (closestPuddle != null) 
+        {
+            bool puddleCleaned = closestPuddle.GetComponent<PuddleScript>().Shrink();
+            if (puddleCleaned) slowedCoefficient = 1f;
+        }
     }
 
     public 

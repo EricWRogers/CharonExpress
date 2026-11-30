@@ -9,6 +9,7 @@ TagManager:
   - chairback
   - BlanketGame
   - CatchingBar
+  - Puddle
   layers:
   - Default
   - TransparentFX
