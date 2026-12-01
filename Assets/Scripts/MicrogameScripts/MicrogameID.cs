@@ -5,5 +5,6 @@ public enum MicrogameId
     TypingGame,
     FallingCatchGame,
     BookRequestGame,
-    LuggageGame
+    LuggageGame,
+    BlanketGame
 }
