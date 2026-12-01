@@ -290,7 +290,7 @@ public partial class @PlayerThings: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""3ee1b61b-f451-4483-b0b2-a7c264df4f9e"",
-                    ""path"": ""<Keyboard>/c"",
+                    ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
