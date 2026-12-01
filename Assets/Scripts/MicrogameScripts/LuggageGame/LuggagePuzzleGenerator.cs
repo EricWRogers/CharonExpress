@@ -3,7 +3,7 @@ using UnityEngine;
 
 public static class LuggagePuzzleGenerator
 {
-    private const float m_rotationPuzzleChance = 0.4f;
+    private const float m_rotationPuzzleChance = 0.6f;
 
     public struct Settings
     {
