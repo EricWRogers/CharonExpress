@@ -18,6 +18,7 @@ public class MicroGameStart : MonoBehaviour, IInteractable, IInteractableAvailab
     public GameObject TypingUI;
     public GameObject BookRequestUI;
     public GameObject luggageUI;
+    public GameObject blanketUI;
 
     [Header("Interaction")]
     public bool interacted = false;
@@ -32,6 +33,7 @@ public class MicroGameStart : MonoBehaviour, IInteractable, IInteractableAvailab
         TypingUI = FindInactiveObject("TypingUI");
         BookRequestUI = FindInactiveObject("BookRequestUI");
         luggageUI = FindInactiveObject("LuggageUI");
+        blanketUI = FindInactiveObject("BlanketUI");
 
         TimerUI = FindInactiveObject("GameTimer");
     }
@@ -123,6 +125,12 @@ public class MicroGameStart : MonoBehaviour, IInteractable, IInteractableAvailab
 
                 break;
             }
+            
+            case MicrogameId.BlanketGame:
+                StartCoroutine(RunFunctionForFiveSeconds());
+                blanketUI.SetActive(true);
+                blanketUI.GetComponent<FishingMinigame>().StartGame();
+                break;
 
 
             default:

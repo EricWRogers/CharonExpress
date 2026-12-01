@@ -21,6 +21,8 @@ public class FishingMinigame : MonoBehaviour
     [SerializeField] private float catchMultiplier = 10f; //Higher means catch fish faster x
     [SerializeField] private float catchingForce; //How much force to push the catchingbar up by
     public PlayerThings inputActions;
+    public GameObject gameUI;
+    public MicrogameId gameID = MicrogameId.BlanketGame;
     void Awake()
     {
         inputActions = new PlayerThings();
@@ -46,7 +48,7 @@ public class FishingMinigame : MonoBehaviour
     void Update()
     {
 
-        if (inputActions.UI.leftMouseButton.IsPressed())
+        if (inputActions.UI.LineSkip.IsPressed())
         {
             catchingBarRB.AddForce(Vector2.up * catchingForce, ForceMode2D.Impulse); //Add force to lift the bar
         }
@@ -81,8 +83,33 @@ public class FishingMinigame : MonoBehaviour
     }
 
     //Called when the catchpercentage hits 100
-    public void WinGame() {
-	    catchingbar.transform.localPosition = catchingBarLoc; //Reset the catching bars position
+    public void WinGame()
+    {
+        QuestController.Instance.CompleteMicrogame(gameID);
+        Interact.SetInteractionLock(false);
+        player.freeze = false;
+        gameUI.SetActive(false);
+        catchingbar.transform.localPosition = catchingBarLoc; //Reset the catching bars position
+        foreach (MicroGameStart gameStart in
+        FindObjectsByType<MicroGameStart>(FindObjectsSortMode.None))
+        {
+            if (gameStart.gameID == gameID)
+            {
+                gameStart.ResetInteraction();
+                break;
+            }
+        }
+    }
+    public void LoseGame()
+    {
+        
+    }
+    public void StartGame()
+    {
+        Interact.SetInteractionLock(true);
+        player.freeze = true;
+        gameUI.SetActive(true);
+
     }
 
     void OnClick(CallbackContext ctx)

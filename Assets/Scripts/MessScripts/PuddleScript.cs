@@ -10,6 +10,7 @@ public class PuddleScript : MonoBehaviour
         health = 5;
         transform.localScale = new Vector3(0f, 0f, 0f);
         SpawnTween(transform);
+        transform.GetChild(0).gameObject.SetActive(false);
     }
 
     private void OnTriggerStay(Collider collider)
@@ -19,7 +20,7 @@ public class PuddleScript : MonoBehaviour
             player player = collider.gameObject.GetComponent<player>();
             player.slowedCoefficient = 0.3f;
             player.inPuddle = true;
-            
+            transform.GetChild(0).gameObject.SetActive(true);
         }
     }
 
@@ -30,13 +31,16 @@ public class PuddleScript : MonoBehaviour
             player player = collider.gameObject.GetComponent<player>();
             player.slowedCoefficient = 1.0f;
             player.inPuddle = false;
+            transform.GetChild(0).gameObject.SetActive(false);
         }
     }
 
     public bool Shrink()
     {
-        CleanStepTween(transform);
+        CleanStepTween(transform.GetChild(1).transform);
         health -= 1;
+        GetComponent<AudioSource>().Play();
+        GetComponent<SphereCollider>().radius = GetComponent<SphereCollider>().radius - 0.2f;
         if (health <= 0)
         {
             PuddleManagerScript.Instance.PuddleCleaned();
@@ -73,8 +77,8 @@ public class PuddleScript : MonoBehaviour
     private Sequence PuddleCleanTween(Transform _transform)
     {
         Sequence sq = DOTween.Sequence();
-        sq.Append(_transform.DOScale(0.4f, 0.3f));
-        sq.Append(_transform.DOScale(0f, 0.5f));
+        sq.Append(_transform.DOScale(1.1f, 0.3f));
+        sq.Append(_transform.DOScale(0f, 0.2f));
         sq.AppendCallback(Kill);
         
         return sq;
