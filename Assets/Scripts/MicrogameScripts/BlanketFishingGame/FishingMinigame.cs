@@ -86,6 +86,8 @@ public class FishingMinigame : MonoBehaviour
     public void WinGame()
     {
         QuestController.Instance.CompleteMicrogame(gameID);
+        Interact.SetInteractionLock(false);
+        player.freeze = false;
         gameUI.SetActive(false);
         catchingbar.transform.localPosition = catchingBarLoc; //Reset the catching bars position
         foreach (MicroGameStart gameStart in
