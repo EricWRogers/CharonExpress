@@ -26,7 +26,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5843360299204319995}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
@@ -90,30 +90,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6c887f4efedc64e9a6d43258a8caf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BookRequestGame
-  gameID: BookRequestGame
-  books:
-  - title: wrong or right?
-    subject: morality
-    color: circle
-    sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  - title: right or wrong?
-    subject: ethics
-    color: square
-    sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  - title: 'right or '
-    subject: something
-    color: checkmark
-    sprite: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  gameID: 4
+  subjects:
+  - Gods
+  - Myths
+  - Styx
+  - Death
+  - Charon
+  - Trains
+  colors:
+  - colorName: red
+    actualColor: {r: 1, g: 0.3537736, b: 0.3537736, a: 1}
+  - colorName: orange
+    actualColor: {r: 1, g: 0.47790372, b: 0.0990566, a: 1}
+  - colorName: yellow
+    actualColor: {r: 1, g: 0.88490003, b: 0.23113209, a: 1}
+  - colorName: green
+    actualColor: {r: 0.3126201, g: 1, b: 0.2028302, a: 1}
+  - colorName: blue
+    actualColor: {r: 0.2216981, g: 0.6737656, b: 1, a: 1}
+  - colorName: purple
+    actualColor: {r: 0.50132763, g: 0.2216981, b: 1, a: 1}
   requestDialogue: {fileID: 5729817106802552448, guid: 3a7da8af8d05aea47a30c88b9316d05c, type: 2}
   requestText: I am looking for a {color} book about {subject}.
   questLogText: Find a {color} book about {subject}
   gameUI: {fileID: 5843360299204319995}
   requestDescriptionText: {fileID: 3607547881485737146}
   gridParent: {fileID: 3386073176261621706}
-  bookButtonPrefab: {fileID: 8402318648853140271, guid: cd98f6d74ea83654eb85c557e4a0098a, type: 3}
-  columns: 5
-  rows: 4
-  player: {fileID: 0}
+  bookButtonPrefab: {fileID: 4202355419979912980, guid: 4c3be5d1b8cb90746993c36088a2502a, type: 3}
+  amountOfSameColorBooks: 3
+  amountOfSameSubjectBooks: 3
+  columns: 6
+  rows: 3
+  playerObj: {fileID: 0}
+  buttonSound: {fileID: 8300000, guid: 613e282b8c76a8c4eb00b1cd270d5b78, type: 3}
 --- !u!1 &5956197379880691533
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,7 +158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -75}
+  m_AnchoredPosition: {x: 0, y: -65}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &4168995364639947659
@@ -181,7 +191,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 738fd37c7e4fa74478ebc17390ad282b, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -206,8 +216,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 84.5
-  m_fontSizeBase: 84.5
+  m_fontSize: 83
+  m_fontSizeBase: 83
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -248,7 +258,7 @@ MonoBehaviour:
   m_margin: {x: -813.44885, y: -52.76416, z: -817.84595, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &8523809270240389506
@@ -284,7 +294,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -54}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3881630166395059474
@@ -308,6 +318,6 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 100, y: 140}
-  m_Spacing: {x: 10, y: 10}
+  m_Spacing: {x: 70, y: 170}
   m_Constraint: 1
-  m_ConstraintCount: 5
+  m_ConstraintCount: 6

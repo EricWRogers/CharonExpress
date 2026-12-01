@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +14,9 @@ public sealed class LuggagePiece : MonoBehaviour,
 {
     [Header("Luggage Settings")]
     [SerializeField] private Vector2Int m_size = Vector2Int.one;
+    [Tooltip("Occupied cells relative to the bottom-left of the piece. Leave empty to use a filled rectangle.")]
+    [SerializeField] private List<Vector2Int> m_shapeCells =
+        new List<Vector2Int>();
     [SerializeField] private bool m_canRotate = true;
 
     [Header("Hover and Tween Settings")]
@@ -29,7 +31,10 @@ public sealed class LuggagePiece : MonoBehaviour,
     [Header("Rotation Settings")]
     [Tooltip("Keys that can be pressed to rotate the luggage piece.")]
     [SerializeField] private List<KeyCode> m_rotationKeys =
-        new List<KeyCode> { KeyCode.Mouse2, KeyCode.R };
+        new List<KeyCode> { KeyCode.Mouse1, KeyCode.R };
+
+    private readonly List<Vector2Int> m_occupiedCells =
+        new List<Vector2Int>();
 
     private RectTransform m_rectTransform;
     private Image m_image;
@@ -56,12 +61,14 @@ public sealed class LuggagePiece : MonoBehaviour,
     private bool m_isControllerSelected;
 
     /// <summary>
-    /// Gets the current dimensions of the luggage piece, accounting for rotation.
+    /// Gets the current bounding-box dimensions, accounting for rotation.
     /// </summary>
-    public Vector2Int Size =>
-        m_rotationSteps % 2 == 0
-            ? m_size
-            : new Vector2Int(m_size.y, m_size.x);
+    public Vector2Int Size => GetSize(m_rotationSteps);
+
+    /// <summary>
+    /// Gets the cells occupied by this piece in its current orientation.
+    /// </summary>
+    public IReadOnlyList<Vector2Int> OccupiedCells => m_occupiedCells;
 
     /// <summary>
     /// Gets whether this luggage piece can be rotated.
@@ -136,11 +143,82 @@ public sealed class LuggagePiece : MonoBehaviour,
         m_homeColor = m_image.color;
 
         m_rotationSteps = 0;
+        UpdateOccupiedCells();
+
         m_isDragging = false;
         m_isControllerDragging = false;
         m_isPlaced = false;
         m_isHovered = false;
         m_isControllerSelected = false;
+    }
+
+    /// <summary>
+    /// Gets the dimensions of the unrotated bounding box after a rotation.
+    /// </summary>
+    internal Vector2Int GetSize(int _rotation)
+    {
+        int rotation = ((_rotation % 4) + 4) % 4;
+
+        return rotation % 2 == 0
+            ? m_size
+            : new Vector2Int(m_size.y, m_size.x);
+    }
+
+    /// <summary>
+    /// Copies this piece's occupied cells in the requested orientation.
+    /// Used by the puzzle generator as well as the live piece.
+    /// </summary>
+    internal void GetOccupiedCells(
+        int _rotation,
+        List<Vector2Int> _results)
+    {
+        _results.Clear();
+
+        if (m_shapeCells == null || m_shapeCells.Count == 0)
+        {
+            for (int x = 0; x < m_size.x; x++)
+            {
+                for (int y = 0; y < m_size.y; y++)
+                    _results.Add(new Vector2Int(x, y));
+            }
+        }
+        else
+        {
+            _results.AddRange(m_shapeCells);
+        }
+
+        int width = m_size.x;
+        int height = m_size.y;
+        int rotation = ((_rotation % 4) + 4) % 4;
+
+        for (int step = 0; step < rotation; step++)
+        {
+            for (int i = 0; i < _results.Count; i++)
+            {
+                Vector2Int cell = _results[i];
+                _results[i] = new Vector2Int(
+                    cell.y,
+                    width - 1 - cell.x
+                );
+            }
+
+            (width, height) = (height, width);
+        }
+    }
+
+    private void UpdateOccupiedCells()
+    {
+        GetOccupiedCells(m_rotationSteps, m_occupiedCells);
+    }
+
+    /// <summary>
+    /// Gets the number of occupied cells before rotation.
+    /// </summary>
+    internal int GetOccupiedCellCount()
+    {
+        return m_shapeCells == null || m_shapeCells.Count == 0
+            ? m_size.x * m_size.y
+            : m_shapeCells.Count;
     }
 
     /// <summary>
@@ -234,6 +312,7 @@ public sealed class LuggagePiece : MonoBehaviour,
             return;
 
         m_rotationSteps = (m_rotationSteps + 1) % 4;
+        UpdateOccupiedCells();
 
         m_rectTransform.localRotation = Quaternion.Euler(
             0f,
@@ -470,6 +549,7 @@ public sealed class LuggagePiece : MonoBehaviour,
         m_isPlaced = false;
         m_dragLayer = null;
         m_rotationSteps = 0;
+        UpdateOccupiedCells();
 
         if (m_homeParent == null)
             return;

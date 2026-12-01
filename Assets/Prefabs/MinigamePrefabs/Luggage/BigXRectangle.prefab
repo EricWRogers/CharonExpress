@@ -89,10 +89,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Luggage
   m_size: {x: 4, y: 2}
+  m_shapeCells: []
   m_canRotate: 1
   m_hoverColor: {r: 0.8509804, g: 0.9490196, b: 1, a: 0.64705884}
   m_dragColor: {r: 1, g: 1, b: 1, a: 0.64705884}
   m_hoverScale: 1.05
   m_dragScale: 1.08
   m_tweenDuration: 0.12
-  m_rotationKeys: 7200000045010000
+  m_rotationKeys: 7200000044010000

@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -68,7 +67,8 @@ public static class LuggagePuzzleGenerator
         {
             if (prefab == null ||
                 prefab.Size.x < 1 ||
-                prefab.Size.y < 1)
+                prefab.Size.y < 1 ||
+                prefab.GetOccupiedCellCount() < 1)
             {
                 Debug.LogError(
                     "[LuggagePuzzleGenerator] Invalid luggage prefab.");
@@ -143,7 +143,7 @@ public static class LuggagePuzzleGenerator
             }
 
             pieces.Sort((a, b) =>
-                (b.Size.x * b.Size.y).CompareTo(a.Size.x * a.Size.y));
+                GetArea(b).CompareTo(GetArea(a)));
 
             int blockedCount = width * height - GetArea(pieces);
 
@@ -216,7 +216,7 @@ public static class LuggagePuzzleGenerator
     {
         foreach (LuggagePiece piece in _pieces)
         {
-            if (piece.CanRotate && piece.Size.x != piece.Size.y)
+            if (piece.CanRotate)
                 return piece;
         }
 
@@ -236,9 +236,14 @@ public static class LuggagePuzzleGenerator
         int area = 0;
 
         foreach (LuggagePiece piece in _pieces)
-            area += piece.Size.x * piece.Size.y;
+            area += piece.GetOccupiedCellCount();
 
         return area;
+    }
+
+    private static int GetArea(LuggagePiece _piece)
+    {
+        return _piece.GetOccupiedCellCount();
     }
 
     private static bool TryPack(
@@ -258,40 +263,36 @@ public static class LuggagePuzzleGenerator
             return false;
 
         LuggagePiece piece = _pieces[_index];
-        Vector2Int size = piece.Size;
+        int rotationCount = piece.CanRotate ? 4 : 1;
+        List<Vector2Int> cells = new List<Vector2Int>();
 
-        if (TryPackOrientation(
-            _pieces,
-            _grid,
-            _index,
-            size,
-            false,
-            _maxNodes,
-            ref _nodes,
-            ref _searchLimitReached,
-            _requireRotation,
-            _hasRotated))
-            return true;
-
-        if (_searchLimitReached)
-            return false;
-
-        if (_requireRotation && piece.CanRotate && size.x != size.y)
+        // Try every quarter-turn because an L-shaped piece can have four
+        // distinct orientations even when its bounding box is square.
+        for (int rotation = 0; rotation < rotationCount; rotation++)
         {
-            Vector2Int rotatedSize = new Vector2Int(size.y, size.x);
+            piece.GetOccupiedCells(rotation, cells);
 
-            return TryPackOrientation(
+            if (cells.Count == 0)
+                continue;
+
+            Vector2Int size = piece.GetSize(rotation);
+
+            if (TryPackOrientation(
                 _pieces,
                 _grid,
                 _index,
-                rotatedSize,
-                true,
+                size,
+                cells,
+                rotation != 0,
                 _maxNodes,
                 ref _nodes,
                 ref _searchLimitReached,
                 _requireRotation,
-                _hasRotated
-            );
+                _hasRotated))
+                return true;
+
+            if (_searchLimitReached)
+                return false;
         }
 
         return false;
@@ -302,6 +303,7 @@ public static class LuggagePuzzleGenerator
         int[,] _grid,
         int _index,
         Vector2Int _size,
+        List<Vector2Int> _cells,
         bool _rotated,
         int _maxNodes,
         ref int _nodes,
@@ -335,10 +337,10 @@ public static class LuggagePuzzleGenerator
 
             _nodes++;
 
-            if (!CanFit(_grid, position, _size))
+            if (!CanFit(_grid, position, _cells))
                 continue;
 
-            SetCells(_grid, position, _size, _index + 1);
+            SetCells(_grid, position, _cells, _index + 1);
 
             if (TryPack(
                 _pieces,
@@ -351,7 +353,7 @@ public static class LuggagePuzzleGenerator
                 _hasRotated || _rotated))
                 return true;
 
-            SetCells(_grid, position, _size, 0);
+            SetCells(_grid, position, _cells, 0);
 
             if (_searchLimitReached)
                 return false;
@@ -399,15 +401,18 @@ public static class LuggagePuzzleGenerator
     private static bool CanFit(
         int[,] _grid,
         Vector2Int _position,
-        Vector2Int _size)
+        List<Vector2Int> _cells)
     {
-        for (int x = _position.x; x < _position.x + _size.x; x++)
+        foreach (Vector2Int cell in _cells)
         {
-            for (int y = _position.y; y < _position.y + _size.y; y++)
-            {
-                if (_grid[x, y] != 0)
-                    return false;
-            }
+            int x = _position.x + cell.x;
+            int y = _position.y + cell.y;
+
+            if (x < 0 || y < 0 ||
+                x >= _grid.GetLength(0) ||
+                y >= _grid.GetLength(1) ||
+                _grid[x, y] != 0)
+                return false;
         }
 
         return true;
@@ -416,13 +421,14 @@ public static class LuggagePuzzleGenerator
     private static void SetCells(
         int[,] _grid,
         Vector2Int _position,
-        Vector2Int _size,
+        List<Vector2Int> _cells,
         int _value)
     {
-        for (int x = _position.x; x < _position.x + _size.x; x++)
+        foreach (Vector2Int cell in _cells)
         {
-            for (int y = _position.y; y < _position.y + _size.y; y++)
-                _grid[x, y] = _value;
+            int x = _position.x + cell.x;
+            int y = _position.y + cell.y;
+            _grid[x, y] = _value;
         }
     }
 

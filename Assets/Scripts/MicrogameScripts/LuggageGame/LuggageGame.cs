@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -845,22 +844,21 @@ public sealed class LuggageGame : MonoBehaviour
             return;
 
         bool canPlace = CanPlacePiece(_piece, _pieceX, _pieceY);
-        Vector2Int size = _piece.Size;
 
-        for (int x = _pieceX; x < _pieceX + size.x; x++)
+        foreach (Vector2Int cell in _piece.OccupiedCells)
         {
-            for (int y = _pieceY; y < _pieceY + size.y; y++)
-            {
-                if (x < 0 || y < 0 ||
-                    x >= m_gridWidth || y >= m_gridHeight)
-                    continue;
+            int x = _pieceX + cell.x;
+            int y = _pieceY + cell.y;
 
-                m_gridImages[x, y].color = canPlace
-                    ? m_validPlacementColor
-                    : m_invalidPlacementColor;
+            if (x < 0 || y < 0 ||
+                x >= m_gridWidth || y >= m_gridHeight)
+                continue;
 
-                m_previewCells.Add(new Vector2Int(x, y));
-            }
+            m_gridImages[x, y].color = canPlace
+                ? m_validPlacementColor
+                : m_invalidPlacementColor;
+
+            m_previewCells.Add(new Vector2Int(x, y));
         }
     }
 
@@ -917,12 +915,11 @@ public sealed class LuggageGame : MonoBehaviour
         if (!CanPlacePiece(_piece, _pieceX, _pieceY))
             return false;
 
-        Vector2Int size = _piece.Size;
-
-        for (int x = _pieceX; x < _pieceX + size.x; x++)
+        foreach (Vector2Int cell in _piece.OccupiedCells)
         {
-            for (int y = _pieceY; y < _pieceY + size.y; y++)
-                m_occupiedGrid[x, y] = _piece;
+            int x = _pieceX + cell.x;
+            int y = _pieceY + cell.y;
+            m_occupiedGrid[x, y] = _piece;
         }
 
         _piece.PlaceInGrid(m_grid, _position, CellSize);
@@ -1014,18 +1011,20 @@ public sealed class LuggageGame : MonoBehaviour
     {
         Vector2Int size = _piece.Size;
 
+        // Check the bounding box first. This keeps grid positioning consistent
+        // even when some cells inside the box are empty.
         if (_startX < 0 || _startY < 0 ||
             _startX + size.x > m_gridWidth ||
             _startY + size.y > m_gridHeight)
             return false;
 
-        for (int x = _startX; x < _startX + size.x; x++)
+        foreach (Vector2Int cell in _piece.OccupiedCells)
         {
-            for (int y = _startY; y < _startY + size.y; y++)
-            {
-                if (m_blockedGrid[x, y] || m_occupiedGrid[x, y] != null)
-                    return false;
-            }
+            int x = _startX + cell.x;
+            int y = _startY + cell.y;
+
+            if (m_blockedGrid[x, y] || m_occupiedGrid[x, y] != null)
+                return false;
         }
 
         return true;
