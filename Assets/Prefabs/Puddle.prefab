@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3780983165719914792}
   - component: {fileID: 1620164218037088203}
   - component: {fileID: 8220382078628617066}
+  - component: {fileID: 7424933381643768405}
   m_Layer: 0
   m_Name: Puddle
   m_TagString: Puddle
@@ -144,6 +145,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!135 &7424933381643768405
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11143811073725375}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1
+  m_Center: {x: 0.1, y: 0, z: 0}
 --- !u!1 &2534091484858088760
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,7 +624,6 @@ GameObject:
   m_Component:
   - component: {fileID: 636096459870030258}
   - component: {fileID: 4933919217614568489}
-  - component: {fileID: 7379239552821921423}
   m_Layer: 0
   m_Name: PuddleSprite
   m_TagString: Untagged
@@ -684,27 +705,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!135 &7379239552821921423
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6504999975504933583}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 1
-  m_Center: {x: 0.1, y: 0, z: 0}
 --- !u!1 &7294939515867676808
 GameObject:
   m_ObjectHideFlags: 0

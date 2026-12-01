@@ -40,6 +40,7 @@ public class PuddleScript : MonoBehaviour
         CleanStepTween(transform.GetChild(1).transform);
         health -= 1;
         GetComponent<AudioSource>().Play();
+        GetComponent<SphereCollider>().radius = GetComponent<SphereCollider>().radius - 0.2f;
         if (health <= 0)
         {
             PuddleManagerScript.Instance.PuddleCleaned();
