@@ -8303,6 +8303,7 @@ MonoBehaviour:
   TypingUI: {fileID: 5362087876771101791}
   BookRequestUI: {fileID: 0}
   luggageUI: {fileID: 0}
+  blanketUI: {fileID: 0}
   interacted: 0
   TimerUI: {fileID: 0}
   player: {fileID: 2078152463}
@@ -8568,6 +8569,7 @@ MonoBehaviour:
   TypingUI: {fileID: 5362087876771101791}
   BookRequestUI: {fileID: 0}
   luggageUI: {fileID: 0}
+  blanketUI: {fileID: 0}
   interacted: 0
   TimerUI: {fileID: 0}
   player: {fileID: 2078152463}
@@ -25134,7 +25136,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
       propertyPath: m_luggagePrefabs.Array.size
-      value: 10
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
       propertyPath: 'm_luggagePrefabs.Array.data[0]'

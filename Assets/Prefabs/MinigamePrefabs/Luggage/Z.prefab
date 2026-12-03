@@ -95,9 +95,9 @@ MonoBehaviour:
   - {x: 1, y: 1}
   - {x: 1, y: 0}
   m_canRotate: 1
-  m_hoverColor: {r: 0.8509804, g: 0.9490196, b: 1, a: 0.64705884}
-  m_dragColor: {r: 1, g: 1, b: 1, a: 0.64705884}
-  m_hoverScale: 1.05
-  m_dragScale: 1.08
+  m_hoverColor: {r: 0.8509804, g: 0.9490196, b: 1, a: 0.7058824}
+  m_dragColor: {r: 1, g: 1, b: 1, a: 0.7058824}
+  m_hoverScale: 0.9
+  m_dragScale: 0.9
   m_tweenDuration: 0.12
   m_rotationKeys: 7200000044010000
