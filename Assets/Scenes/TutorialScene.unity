@@ -8628,6 +8628,8 @@ MonoBehaviour:
   FallingCatchUI: {fileID: 0}
   TypingUI: {fileID: 331707915}
   BookRequestUI: {fileID: 0}
+  luggageUI: {fileID: 0}
+  blanketUI: {fileID: 0}
   interacted: 0
   TimerUI: {fileID: 0}
   player: {fileID: 2078152463}
@@ -8883,6 +8885,8 @@ MonoBehaviour:
   FallingCatchUI: {fileID: 0}
   TypingUI: {fileID: 331707915}
   BookRequestUI: {fileID: 0}
+  luggageUI: {fileID: 0}
+  blanketUI: {fileID: 0}
   interacted: 0
   TimerUI: {fileID: 0}
   player: {fileID: 2078152463}
@@ -16645,9 +16649,13 @@ PrefabInstance:
       propertyPath: ghostPrefab
       value: 
       objectReference: {fileID: 8954517744164338783, guid: aa20a957278df48efa9db18c0d769ab1, type: 3}
+    - target: {fileID: 5321342558152699112, guid: 061376ca4614649a0a18e09ccb319f3d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8210122421423809818, guid: 061376ca4614649a0a18e09ccb319f3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -800.22424
+      value: -800.534
       objectReference: {fileID: 0}
     - target: {fileID: 8210122421423809818, guid: 061376ca4614649a0a18e09ccb319f3d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -24093,9 +24101,13 @@ PrefabInstance:
       propertyPath: ghostPrefab
       value: 
       objectReference: {fileID: 8954517744164338783, guid: aa20a957278df48efa9db18c0d769ab1, type: 3}
+    - target: {fileID: 5321342558152699112, guid: 061376ca4614649a0a18e09ccb319f3d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8210122421423809818, guid: 061376ca4614649a0a18e09ccb319f3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -800.22424
+      value: -800.534
       objectReference: {fileID: 0}
     - target: {fileID: 8210122421423809818, guid: 061376ca4614649a0a18e09ccb319f3d, type: 3}
       propertyPath: m_LocalPosition.y
