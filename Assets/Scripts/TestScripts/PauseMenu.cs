@@ -70,8 +70,6 @@ public class pauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
-
-
     }
     public void QuitGame()
     {
