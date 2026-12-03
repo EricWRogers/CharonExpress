@@ -9,6 +9,8 @@ public class pauseMenu : MonoBehaviour
 
     public GameObject pauseMenuUI;
     public GameObject pausebutton;
+    public GameObject menuPanel;
+    public GameObject creditsPanel;
 
     public string sceneName;
     public PlayerThings inputActions;
@@ -70,21 +72,21 @@ public class pauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
-
-
     }
     public void QuitGame()
     {
         Debug.Log("quit");
         Application.Quit();
     }
-    public void credits()
+    public void Credits()
     {
-        pauseMenuUI.SetActive(true);
+        menuPanel.SetActive(false);
+        creditsPanel.SetActive(true);
     }
-    public void exitCredits()
+    public void ExitCredits()
     {
-        pauseMenuUI.SetActive(false);
+        creditsPanel.SetActive(false);
+        menuPanel.SetActive(true);
     }
     public void OnPause(CallbackContext ctx)
     {
