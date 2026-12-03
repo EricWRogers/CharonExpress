@@ -105,8 +105,8 @@ public sealed class LuggagePiece : MonoBehaviour,
     {
         m_size.x = Mathf.Max(1, m_size.x);
         m_size.y = Mathf.Max(1, m_size.y);
-        m_hoverScale = Mathf.Max(1f, m_hoverScale);
-        m_dragScale = Mathf.Max(1f, m_dragScale);
+        m_hoverScale = Mathf.Max(0.9f, m_hoverScale);
+        m_dragScale = Mathf.Max(0.9f, m_dragScale);
         m_tweenDuration = Mathf.Max(0f, m_tweenDuration);
     }
 
@@ -196,15 +196,15 @@ public sealed class LuggagePiece : MonoBehaviour,
             for (int i = 0; i < _results.Count; i++)
             {
                 Vector2Int cell = _results[i];
+
                 _results[i] = new Vector2Int(
-                    cell.y,
-                    width - 1 - cell.x
+                    height - 1 - cell.y,
+                    cell.x
                 );
             }
 
             (width, height) = (height, width);
-        }
-    }
+        }    }
 
     private void UpdateOccupiedCells()
     {

@@ -5,6 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Custom inspector for configuring the occupied shape of a LuggagePiece.
 /// </summary>
+[CanEditMultipleObjects]
 [CustomEditor(typeof(LuggagePiece))]
 public class LuggagePieceEditor : Editor
 {
