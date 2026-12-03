@@ -25384,6 +25384,10 @@ PrefabInstance:
       propertyPath: playerObj
       value: 
       objectReference: {fileID: 2078152463}
+    - target: {fileID: 3881630166395059474, guid: 195592f1244ae07419716b2fff6347c6, type: 3}
+      propertyPath: m_CellSize.x
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 5843360299204319995, guid: 195592f1244ae07419716b2fff6347c6, type: 3}
       propertyPath: m_Name
       value: BookRequestUI
