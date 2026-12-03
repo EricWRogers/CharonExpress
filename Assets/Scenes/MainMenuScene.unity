@@ -637,7 +637,20 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Artists\n\nCleo \nDamien Gomez\nWill Niven\nOlivia Reed\nRuszell Traylor"
+  m_text: 'Artists
+
+    ---
+
+    Cleo Mariani
+
+    Damien Gomez
+
+    Will Niven
+
+    Olivia
+    Reed
+
+    Ruszell Traylor'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 738fd37c7e4fa74478ebc17390ad282b, type: 2}
   m_sharedMaterial: {fileID: 5865951642825541335, guid: 738fd37c7e4fa74478ebc17390ad282b, type: 2}
@@ -2760,12 +2773,16 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Programmers
 
+    ---
 
     Cooper Cantrell
 
+
     Sawyer Grimm
 
-    Zekiah Strickland'
+
+    Zekiah
+    Strickland'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 738fd37c7e4fa74478ebc17390ad282b, type: 2}
   m_sharedMaterial: {fileID: 5865951642825541335, guid: 738fd37c7e4fa74478ebc17390ad282b, type: 2}
