@@ -695,7 +695,7 @@ SpriteRenderer:
   m_Size: {x: 12.8, y: 12.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &76095072
 PrefabInstance:
@@ -8668,7 +8668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5548939266185031898, guid: 63b54a5e2a22c0144b39f7f0b29d4526, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6924967853561305483, guid: 63b54a5e2a22c0144b39f7f0b29d4526, type: 3}
       propertyPath: m_Sprite
@@ -10952,6 +10952,8 @@ MonoBehaviour:
   GameIsPaused: 0
   pauseMenuUI: {fileID: 169614189}
   pausebutton: {fileID: 16560020}
+  menuPanel: {fileID: 0}
+  creditsPanel: {fileID: 0}
   sceneName: MainMenuScene
 --- !u!1 &1022708554
 GameObject:
