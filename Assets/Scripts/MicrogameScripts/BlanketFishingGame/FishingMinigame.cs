@@ -12,6 +12,7 @@ public class FishingMinigame : MonoBehaviour
 
     //This is the fish on the UI that you are chasing to catch
     [SerializeField] private GameObject fishBar;
+    public GameObject fish;
     private Blanket fishTrigger; //Reference to this script on the fish
     private bool inTrigger = false; //Whether or not the fish is inside the "catchingbar"
 
@@ -66,6 +67,10 @@ public class FishingMinigame : MonoBehaviour
         //Clamps our percentage between 0 and 100
         catchPercentage = Mathf.Clamp(catchPercentage, 0, 100);
         catchProgressBar.value = catchPercentage;
+
+        var fishColor = Color.Lerp(Color.black, Color.white, Map(0, 100, 0, 1, catchPercentage));
+	    fish.GetComponent<Image>().color = fishColor;
+
         if (catchPercentage >= 100)
         { //Fish is caught if percentage is full
             catchPercentage = 0;
@@ -116,6 +121,9 @@ public class FishingMinigame : MonoBehaviour
     {
         
         Debug.Log("Bar should go up");
+    }
+    private float Map(float a, float b, float c, float d, float x) {
+	    return (x - a) / (b - a) * (d - c) + c;
     }
     
 }
