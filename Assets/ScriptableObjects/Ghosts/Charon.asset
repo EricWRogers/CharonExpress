@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Charon
   m_EditorClassIdentifier: Assembly-CSharp::Ghost
   ghostName: Charon
-  idleSprite: {fileID: 21300000, guid: 04e467e5d0047ae40b9dfe27e1c3a671, type: 3}
-  floatSprite: {fileID: 21300000, guid: 04e467e5d0047ae40b9dfe27e1c3a671, type: 3}
-  profileSprite: {fileID: 21300000, guid: 04e467e5d0047ae40b9dfe27e1c3a671, type: 3}
+  idleSprite: {fileID: 941023373, guid: a42c1994e5644ce418369e649e78e6f9, type: 3}
+  floatSprite: {fileID: 1147698124, guid: a42c1994e5644ce418369e649e78e6f9, type: 3}
+  profileSprite: {fileID: 883729600, guid: a42c1994e5644ce418369e649e78e6f9, type: 3}
   dialogGraph: {fileID: 11400000, guid: 4eb92cafe29e0f942834c47ad8a6c563, type: 2}
   needExtraTask: 0
