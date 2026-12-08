@@ -53,6 +53,9 @@ TagManager:
   - name: decorations
     uniqueID: 2079781547
     locked: 0
+  - name: GameStuff
+    uniqueID: 832388209
+    locked: 0
   - name: frame
     uniqueID: 3702935499
     locked: 0

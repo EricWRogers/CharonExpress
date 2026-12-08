@@ -1,5 +1,321 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1572762017601026956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 111189893305531764}
+  - component: {fileID: 7267090422573361840}
+  - component: {fileID: 5604361795404892365}
+  - component: {fileID: 4337799912576314965}
+  m_Layer: 3
+  m_Name: deletewalls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &111189893305531764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572762017601026956}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.000000059604638, z: -0, w: 1}
+  m_LocalPosition: {x: -0.000017801922, y: 0.000017801922, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 6048629996850293440}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!65 &7267090422573361840
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572762017601026956}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 18.7363, y: 6, z: 1}
+  m_Center: {x: 0.0946633, y: -0.53, z: -8.3363214e-16}
+--- !u!65 &5604361795404892365
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572762017601026956}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5988774, y: 4.1511965, z: 1}
+  m_Center: {x: -9.510394, y: -1.0637282, z: 5.1143836e-14}
+--- !u!114 &4337799912576314965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572762017601026956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c59a8448dfefd145bfd88f43361b7bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideTrainWall
+  wallsToDelete:
+  - {fileID: 3701100622134000820}
+--- !u!1 &3295363748473854533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3526087792928339521}
+  - component: {fileID: 2181524658481794401}
+  - component: {fileID: 2938564703907327456}
+  m_Layer: 3
+  m_Name: deletewalls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3526087792928339521
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295363748473854533}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.000000059604638, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.00001748403, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 3695735034267841701}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!65 &2181524658481794401
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295363748473854533}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 18.802105, y: 6, z: 1}
+  m_Center: {x: -0.0028934479, y: -0.53, z: 0}
+--- !u!114 &2938564703907327456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3295363748473854533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c59a8448dfefd145bfd88f43361b7bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideTrainWall
+  wallsToDelete:
+  - {fileID: 23871973034400219}
+--- !u!1 &4694980516615364007
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3991631272768126687}
+  - component: {fileID: 696258171650535337}
+  - component: {fileID: 6822977754928480977}
+  m_Layer: 3
+  m_Name: deletewalls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3991631272768126687
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4694980516615364007}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.000000059604638, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.000017801922, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 5788846670600501939}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!65 &696258171650535337
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4694980516615364007}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 18.802105, y: 6, z: 1}
+  m_Center: {x: -0.0028934479, y: -0.53, z: 0}
+--- !u!114 &6822977754928480977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4694980516615364007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c59a8448dfefd145bfd88f43361b7bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideTrainWall
+  wallsToDelete:
+  - {fileID: 7154866722486736845}
+--- !u!1 &6296285863745170403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7201570607742312994}
+  - component: {fileID: 4276832076609945510}
+  - component: {fileID: 6430186739199257394}
+  - component: {fileID: 2645068973863423688}
+  m_Layer: 3
+  m_Name: deletewalls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7201570607742312994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6296285863745170403}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.000000059604638, z: -0, w: 1}
+  m_LocalPosition: {x: -0.000015258789, y: 0.000017801922, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 2488578447733318419}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!65 &4276832076609945510
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6296285863745170403}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.366064, y: 6, z: 1}
+  m_Center: {x: -1.5796909, y: -0.53, z: 0}
+--- !u!65 &6430186739199257394
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6296285863745170403}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.99999905, y: 4.448349, z: 1}
+  m_Center: {x: 4.6427484, y: -1.069181, z: 0}
+--- !u!114 &2645068973863423688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6296285863745170403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c59a8448dfefd145bfd88f43361b7bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideTrainWall
+  wallsToDelete:
+  - {fileID: 6324464270288376154}
 --- !u!1 &8459062000162700597
 GameObject:
   m_ObjectHideFlags: 0
@@ -30,6 +346,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3695735034267841701}
+  - {fileID: 5788846670600501939}
   - {fileID: 6048629996850293440}
   - {fileID: 2488578447733318419}
   m_Father: {fileID: 0}
@@ -48,7 +365,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.33524
+      value: 2.335239
       objectReference: {fileID: 0}
     - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -86,11 +403,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: TrainCar
       objectReference: {fileID: 0}
+    - target: {fileID: 1615585278346737905, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6751079560081993206, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3526087792928339521}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+--- !u!1 &23871973034400219 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2399161266945000195, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+  m_PrefabInstance: {fileID: 2386704499624352472}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3695735034267841701 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
@@ -107,6 +440,14 @@ PrefabInstance:
     - target: {fileID: 918483814630579213, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
       propertyPath: m_Name
       value: TrainEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 918483814630579213, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1205977958241744569, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2073192953849075120, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
       propertyPath: m_LocalScale.x
@@ -170,13 +511,115 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2073192953849075120, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7201570607742312994}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
 --- !u!4 &2488578447733318419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2073192953849075120, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
   m_PrefabInstance: {fileID: 4489036493214594723}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6324464270288376154 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7604680187273439225, guid: a90575270ba8c6b4e984d3a341566ffa, type: 3}
+  m_PrefabInstance: {fileID: 4489036493214594723}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4756004711754618062
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 993343665786996966}
+    m_Modifications:
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.2055206
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.3352394
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.43371
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.70710677
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615585278346737905, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Name
+      value: TrainCar (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615585278346737905, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615585278346737905, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2399161266945000195, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6751079560081993206, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Size.x
+      value: 69.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6751079560081993206, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Size.z
+      value: 3.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 6751079560081993206, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      propertyPath: m_Center.x
+      value: 6.1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3991631272768126687}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+--- !u!4 &5788846670600501939 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1321424367769333373, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+  m_PrefabInstance: {fileID: 4756004711754618062}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7154866722486736845 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2399161266945000195, guid: 99004b13c16d562449603bda7e05d33d, type: 3}
+  m_PrefabInstance: {fileID: 4756004711754618062}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8183277886005898945
 PrefabInstance:
@@ -188,7 +631,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2477502123235361793, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.2055206
+      value: 2.21
       objectReference: {fileID: 0}
     - target: {fileID: 2477502123235361793, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -196,7 +639,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2477502123235361793, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.43371
+      value: 45.65
       objectReference: {fileID: 0}
     - target: {fileID: 2477502123235361793, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -226,15 +669,31 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4263978573940287628, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7598868828219702061, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
       propertyPath: m_Name
       value: TrainCaboose
       objectReference: {fileID: 0}
+    - target: {fileID: 7598868828219702061, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2477502123235361793, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 111189893305531764}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
+--- !u!1 &3701100622134000820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4813262274493338229, guid: 7df55633e1440d447b69536ef4224adb, type: 3}
+  m_PrefabInstance: {fileID: 8183277886005898945}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6048629996850293440 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2477502123235361793, guid: 7df55633e1440d447b69536ef4224adb, type: 3}

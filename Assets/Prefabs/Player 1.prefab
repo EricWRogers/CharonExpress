@@ -198,9 +198,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingLayerID: 832388209
+  m_SortingLayer: 3
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1578141908, guid: 717bdc7ce029a9348aa2289be2daa4f0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -299,9 +299,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 12.860214
+  m_Height: 12.608164
   m_Direction: 1
-  m_Center: {x: 0, y: -0.7370921, z: 0}
+  m_Center: {x: 0, y: -0.61106443, z: 0}
 --- !u!114 &3556042520206936369
 MonoBehaviour:
   m_ObjectHideFlags: 0
