@@ -31,7 +31,7 @@ public class PuddleManagerScript : MonoBehaviour
             {
                 float playerXPosition = GameObject.Find("Player").transform.position.x;
                 GameObject newObject = Instantiate(prefab);
-                newObject.transform.position = new Vector3(UnityEngine.Random.Range(-8f, 8f), -0.386f, -0.142f);
+                newObject.transform.position = new Vector3(UnityEngine.Random.Range(15f, 32f), -0.386f, -0.142f);
                 spawnedIn = true;
             }
         }
