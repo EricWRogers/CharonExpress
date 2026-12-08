@@ -35,6 +35,8 @@ public class DayCycle : MonoBehaviour
     public GameObject catchUI;
     public GameObject bookUI;
     public GameObject typingUI;
+    public GameObject LuggageUI;
+    public GameObject blanketUI;
     public AudioClip trainWislte;
     public AudioSource audioSource;
 
@@ -96,6 +98,8 @@ public class DayCycle : MonoBehaviour
         catchUI.SetActive(false);
         bookUI.SetActive(false);
         typingUI.SetActive(false);
+        LuggageUI.SetActive(false);
+        blanketUI.SetActive(false);
         audioSource.Stop();
         GameManager.Instance.SetGrade();
         StationReached?.Invoke();

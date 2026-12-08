@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f00797747d86024781f340918865206, type: 3}
   m_Name: Blanket
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questName: BlanketGame
+  questName: Go get a blanket
   description: 
   unfailable: 0
   objectives:

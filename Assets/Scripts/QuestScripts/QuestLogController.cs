@@ -134,7 +134,7 @@ public class QuestLogController : MonoBehaviour
                 // Current objective.
                 builder.Append("<b><color=#")
                     .Append(ColorUtility.ToHtmlStringRGBA(currentTextColor))
-                    .Append(">→ ")
+                    .Append(">-- ")
                     .Append(description)
                     .Append("</color></b>\n");
             }

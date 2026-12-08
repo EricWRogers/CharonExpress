@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f00797747d86024781f340918865206, type: 3}
   m_Name: Luggage
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questName: FallingCatch
+  questName: Put up Luggage
   description: 
   unfailable: 0
   objectives:

@@ -1749,6 +1749,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4350596452598199040, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
   m_PrefabInstance: {fileID: 4839421666896306834}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &390753188 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8665862983292820769, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
+  m_PrefabInstance: {fileID: 4839421666896306834}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &398972843
 GameObject:
   m_ObjectHideFlags: 0
@@ -1795,7 +1800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 677e236fcdcc8f9408caf80c9956068e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayCycle
-  SecondsBetweenStations: 5000
+  SecondsBetweenStations: 20
   firstDay: 1
   pauseGameAtStation: 1
   tutorialMode: 0
@@ -1807,6 +1812,8 @@ MonoBehaviour:
   catchUI: {fileID: 1447147270}
   bookUI: {fileID: 867792219}
   typingUI: {fileID: 5362087876771101791}
+  LuggageUI: {fileID: 390753188}
+  blanketUI: {fileID: 390753188}
   trainWislte: {fileID: 8300000, guid: 221fa3c38822c90408fb8b7de14b38ab, type: 3}
   audioSource: {fileID: 398972846}
 --- !u!82 &398972846
@@ -9559,6 +9566,8 @@ MonoBehaviour:
   GameIsPaused: 0
   pauseMenuUI: {fileID: 169614189}
   pausebutton: {fileID: 16560020}
+  menuPanel: {fileID: 0}
+  creditsPanel: {fileID: 0}
   sceneName: MainMenuScene
 --- !u!1 &1022708554
 GameObject:
@@ -25134,50 +25143,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: m_luggagePrefabs.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[0]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: c3e062fcc5422e24096a761e32b7cfe3, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[1]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: f46d87755b45e9147bb3546c5ef56e58, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[2]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: 41e4b87a818a45947a0ad8f411f28541, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[3]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: 5c3e56ec82c92684ea2d2a49f0c0f9bb, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[4]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: d8ca10c9b3c875c45b34931c57b9cdd1, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[5]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: 07ec035c7fd30ff47afb59cc7a39b14a, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[6]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: b1af905286cc9d1479e1a3949fa496d7, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[7]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: 5e5e90186fa554b42a06c9ea8518b959, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[8]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: f38f879cad66cd14e9e0450f6bf4e295, type: 3}
-    - target: {fileID: 5598572345190228427, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
-      propertyPath: 'm_luggagePrefabs.Array.data[9]'
-      value: 
-      objectReference: {fileID: 6869882226446484639, guid: 71a1e959c2be31e4d960ae29cf83ceba, type: 3}
     - target: {fileID: 8665862983292820769, guid: 439a904c0258a5b48a3a848c01d56a24, type: 3}
       propertyPath: m_Name
       value: LuggageUI

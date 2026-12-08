@@ -43,6 +43,12 @@ public sealed class LuggageGame : MonoBehaviour
     [SerializeField] private Color m_blockedCellColor =
         new Color(0.15f, 0.15f, 0.15f, 0.9f);
 
+    [Header("Grid Sprites")]
+    [SerializeField] private Sprite m_placeableCellSprite;
+    [SerializeField] private Sprite m_unplaceableCellSprite;
+    [SerializeField] private Sprite m_edgeCellSprite;
+    [SerializeField] private Sprite m_cornerCellSprite;
+
     [Header("Placement Feedback")]
     [SerializeField] private Color m_validPlacementColor =
         new Color(0.2f, 0.9f, 0.35f, 0.65f);
@@ -83,6 +89,9 @@ public sealed class LuggageGame : MonoBehaviour
     private LuggagePiece m_controllerPiece;
     private Vector2Int m_controllerGridPosition;
 
+    private bool m_controllerPieceWasPlaced;
+    private Vector2Int m_controllerOriginalGridPosition;
+
     private bool m_isControllerSelecting;
     private bool m_isRunning;
     private bool m_isComplete;
@@ -97,8 +106,8 @@ public sealed class LuggageGame : MonoBehaviour
         get
         {
             float cellSize = Mathf.Min(
-                m_grid.rect.width / m_gridWidth,
-                m_grid.rect.height / m_gridHeight
+                m_grid.rect.width / (m_gridWidth + 2),
+                m_grid.rect.height / (m_gridHeight + 2)
             );
 
             return new Vector2(cellSize, cellSize);
@@ -252,7 +261,6 @@ public sealed class LuggageGame : MonoBehaviour
 
         Interact.SetInteractionLock(true);
         player.freeze = true;
-        GhostScript.gamePaused = true;
 
         m_isRunning = true;
         return true;
@@ -277,7 +285,7 @@ public sealed class LuggageGame : MonoBehaviour
         }
         else
         {
-            PlacePieceAtGrid(
+            bool placed = PlacePieceAtGrid(
                 m_controllerPiece,
                 m_controllerGridPosition.x,
                 m_controllerGridPosition.y,
@@ -287,6 +295,9 @@ public sealed class LuggageGame : MonoBehaviour
                     m_controllerPiece.Size
                 )
             );
+
+            if (!placed)
+                ReturnControllerPieceToOriginalPosition();
         }
     }
 
@@ -415,6 +426,9 @@ public sealed class LuggageGame : MonoBehaviour
         m_controllerPiece = piece;
         m_controllerGridPosition = gridPosition;
 
+        m_controllerPieceWasPlaced = wasPlaced && hasGridPosition;
+        m_controllerOriginalGridPosition = gridPosition;
+
         piece.BeginControllerDrag(
             m_grid,
             GetGridPosition(
@@ -427,6 +441,43 @@ public sealed class LuggageGame : MonoBehaviour
 
         UpdateControllerSelection();
         UpdateControllerPlacement(piece);
+    }
+
+    private void ReturnControllerPieceToOriginalPosition()
+    {
+        if (m_controllerPiece == null)
+            return;
+
+        LuggagePiece piece = m_controllerPiece;
+
+        ClearPlacementPreview();
+
+        if (m_controllerPieceWasPlaced &&
+            CanPlacePiece(
+                piece,
+                m_controllerOriginalGridPosition.x,
+                m_controllerOriginalGridPosition.y
+            ))
+        {
+            PlacePieceAtGrid(
+                piece,
+                m_controllerOriginalGridPosition.x,
+                m_controllerOriginalGridPosition.y,
+                GetGridPosition(
+                    m_controllerOriginalGridPosition.x,
+                    m_controllerOriginalGridPosition.y,
+                    piece.Size
+                )
+            );
+        }
+        else
+        {
+            piece.ReturnToHome();
+
+            m_controllerPiece = null;
+
+            UpdateControllerSelection();
+        }
     }
 
     /// <summary>
@@ -576,10 +627,68 @@ public sealed class LuggageGame : MonoBehaviour
         float startX = -m_gridWidth * _cellSize.x * 0.5f;
         float startY = -m_gridHeight * _cellSize.y * 0.5f;
 
-        for (int x = 0; x < m_gridWidth; x++)
+        float edgeAspect = 1f;
+
+        if (m_edgeCellSprite != null &&
+            m_edgeCellSprite.rect.height > 0f)
         {
-            for (int y = 0; y < m_gridHeight; y++)
+            edgeAspect =
+                m_edgeCellSprite.rect.width /
+                m_edgeCellSprite.rect.height;
+        }
+
+        for (int x = -1; x <= m_gridWidth; x++)
+        {
+            for (int y = -1; y <= m_gridHeight; y++)
             {
+                bool outsideX = x < 0 || x >= m_gridWidth;
+                bool outsideY = y < 0 || y >= m_gridHeight;
+
+                bool isBorder = outsideX || outsideY;
+                bool isCorner = outsideX && outsideY;
+
+                Sprite sprite;
+                Color color;
+                Quaternion rotation = Quaternion.identity;
+
+                Vector2 size = new Vector2(
+                    _cellSize.x - gapX,
+                    _cellSize.y - gapY
+                );
+
+                if (isCorner)
+                {
+                    sprite = m_cornerCellSprite;
+                    color = Color.white;
+                }
+                else if (isBorder)
+                {
+                    sprite = m_edgeCellSprite;
+                    color = Color.white;
+
+                    // Keep the edge sprite's original vertical proportions.
+                    size = new Vector2(
+                        (_cellSize.y - gapY) * edgeAspect,
+                        _cellSize.y - gapY
+                    );
+
+                    // Rotate the vertical edge sprite for the top and bottom.
+                    if (outsideY)
+                    {
+                        rotation = Quaternion.Euler(0f, 0f, 90f);
+                    }
+                }
+                else if (m_blockedGrid[x, y])
+                {
+                    sprite = m_unplaceableCellSprite;
+                    color = m_blockedCellColor;
+                }
+                else
+                {
+                    sprite = m_placeableCellSprite;
+                    color = m_cellColor;
+                }
+
                 GameObject cell = new GameObject(
                     $"GridCell_{x}_{y}",
                     typeof(RectTransform),
@@ -593,23 +702,25 @@ public sealed class LuggageGame : MonoBehaviour
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
                 rect.pivot = new Vector2(0.5f, 0.5f);
 
-                rect.sizeDelta = new Vector2(
-                    _cellSize.x - gapX,
-                    _cellSize.y - gapY
-                );
+                rect.sizeDelta = size;
 
                 rect.anchoredPosition = new Vector2(
                     startX + (x + 0.5f) * _cellSize.x,
                     startY + (y + 0.5f) * _cellSize.y
                 );
 
+                rect.localRotation = rotation;
+
                 Image image = cell.GetComponent<Image>();
-                image.color = m_blockedGrid[x, y]
-                    ? m_blockedCellColor
-                    : m_cellColor;
+                image.sprite = sprite;
+                image.color = color;
                 image.raycastTarget = false;
 
-                m_gridImages[x, y] = image;
+                if (isBorder && !isCorner)
+                    image.preserveAspect = true;
+
+                if (!isBorder)
+                    m_gridImages[x, y] = image;
 
                 cell.transform.SetAsFirstSibling();
                 m_gridVisuals.Add(cell);
@@ -1074,7 +1185,6 @@ public sealed class LuggageGame : MonoBehaviour
         Interact.SetInteractionLock(false);
 
         player.freeze = false;
-        GhostScript.gamePaused = false;
 
         if (m_gameUI != null)
             m_gameUI.SetActive(false);
@@ -1146,7 +1256,6 @@ public sealed class LuggageGame : MonoBehaviour
         {
             Interact.SetInteractionLock(false);
             player.freeze = false;
-            GhostScript.gamePaused = false;
         }
 
         // Keep the completed state after the UI is closed on a win.
